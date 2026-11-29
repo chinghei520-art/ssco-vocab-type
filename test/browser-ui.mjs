@@ -279,8 +279,26 @@ try {
   acceptDialogs(page, localDialogs);
   await page.goto(base + "/index.html", { waitUntil: "domcontentloaded" });
   await page.locator(".app-ver").waitFor();
-  check("version", (await textOf(page.locator(".app-ver"))) === "v2.2");
-  check("title", await page.title() === "SSCO Vocab v2.2");
+  check("version", (await textOf(page.locator(".app-ver"))) === "v2.3");
+  check("title", await page.title() === "SSCO Vocab v2.3");
+  await page.evaluate(() => {
+    const d = new Date();
+    const day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const prevDate = new Date(d.getTime() - 36 * 60 * 60 * 1000);
+    const prev = `${prevDate.getFullYear()}-${String(prevDate.getMonth() + 1).padStart(2, "0")}-${String(prevDate.getDate()).padStart(2, "0")}`;
+    const now = Date.now();
+    localStorage.setItem("ssco-vocab-attempt-log-v1", JSON.stringify([
+      { t: now - 5000, day, unit: "SMO-2C6.8", zh: "停", answer: "ceased", typed: "ceasedd", ok: false },
+      { t: now - 4000, day, unit: "SMO-2C6.8", zh: "停", answer: "ceased", typed: "seaced", ok: false },
+      { t: now - 3000, day, unit: "SMO-2C6.8", zh: "停", answer: "ceased", typed: "ceased", ok: true },
+      { t: now - 2000, day, unit: "EAL021-UE-2026-11-03", zh: "廣播", answer: "broadcast", typed: "boradcast", ok: false },
+      { t: now - 1000, day: prev, unit: "Point Secure (EAL/118)", zh: "舊", answer: "Secure", typed: "yesterday-only", ok: false },
+      { t: now - 900, day: prev, unit: "Point Secure (EAL/118)", zh: "舊", answer: "Secure", typed: "Secure", ok: true },
+      { t: now - 800, day: prev, unit: "Injury-Severity-2026-11-02", zh: "傷", answer: "serious", typed: "serius", ok: false }
+    ]));
+  });
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.locator(".app-ver").waitFor();
   check("vocab count", (await textOf(page.locator("#vocabMeta"))).includes("71"));
   check("local banner", (await textOf(page.locator("#syncBanner"))).includes("未設定雲端"));
   check("account button", (await textOf(page.locator("#btnAccount"))) === "本機", await textOf(page.locator("#btnAccount")));
@@ -292,7 +310,20 @@ try {
   const figurePx = await page.locator("#homeMetricFigure").evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
   check("metric is prominent", figurePx >= 28, String(figurePx));
   check("metric title", (await textOf(page.locator("#trialMetricTitle"))) === "延遲獨立拼寫率");
+  check("metric disclaimer", (await textOf(page.locator("#homeMetricCaption"))) === "呢個數不係掌握率，亦不係考試分；補救唔計獨立。");
+  check("caption still says unlearned", (await textOf(page.locator("#homeMetricScope"))) === "含未學");
   check("today independent nearby", (await textOf(page.locator("#homeMetricToday"))).includes("今日獨立首次") && (await textOf(page.locator("#homeMetricToday"))).includes("唔算獨立"));
+  const todayMissText = await textOf(page.locator("#homeTodayMisses"));
+  check("today misses keep every miss", todayMissText.includes("今日錯題（3）") && todayMissText.includes("ceasedd") && todayMissText.includes("seaced") && todayMissText.includes("boradcast") && !todayMissText.includes("yesterday-only"), todayMissText);
+  const liveUnitText = (await page.locator("#homeUnitAccuracy .unit-row:not(.retired)").allTextContents()).join("\n");
+  check("live unit rows unmarked", liveUnitText.includes("SMO-2C6.8") && liveUnitText.includes("EAL021") && !liveUnitText.includes("已不在現役庫") && !liveUnitText.includes("Point Secure"), liveUnitText);
+  check("retired units collapsed", await page.locator("#homeUnitAccuracy details.retired-units").evaluate((el) => el.open === false));
+  check("retired summary", (await textOf(page.locator("#homeUnitAccuracy summary"))).includes("已不在現役庫"));
+  check("retired rows hidden", await page.locator("#homeUnitAccuracy .unit-row.retired").first().isHidden());
+  await page.locator("#homeUnitAccuracy summary").click();
+  const retiredText = (await page.locator("#homeUnitAccuracy .unit-row.retired").allTextContents()).join("\n");
+  check("retired rows marked", retiredText.includes("Point Secure (EAL/118)") && retiredText.includes("Injury-Severity-2026-11-02") && retiredText.includes("已不在現役庫"), retiredText);
+  await page.locator("#homeUnitAccuracy summary").click();
   check("progress heading", (await textOf(page.locator("#progressTableTitle"))) === "進度表");
   check("scope note stays empty", (await textOf(page.locator("#homeScope"))) === "" && await page.locator("#homeScope").isHidden());
   check("no unpublished rules claim", !(await page.locator("body").innerText()).includes("雲端複習規則未公布") && !(await page.locator("body").innerText()).includes("排程暫時跟呢部機"));
@@ -301,7 +332,8 @@ try {
   check("unit text hidden", await page.locator("#cardList .source-unit").first().isHidden());
   check("answer hidden", await page.locator("#cardList .answer").first().isHidden());
   const homeText = await textOf(page.locator("#home"));
-  check("no mastery label", !homeText.includes("掌握率") && !homeText.includes("已掌握") && !homeText.includes("需重學"));
+  check("disclaimer is the mastery wording", homeText.includes("不係掌握率") && homeText.includes("不係考試分") && homeText.includes("補救唔計獨立"));
+  check("no mastery claim", !homeText.includes("已掌握") && !homeText.includes("需重學"));
   const boardText = await textOf(page.locator("#progressBoard"));
   check("table heading is not a 90 score", boardText.includes("進度表") && !boardText.includes("90%"));
   await page.locator("#trialMetricTitle").scrollIntoViewIfNeeded();
@@ -373,14 +405,19 @@ try {
   await page.locator("#btnRecCopy").click();
   await page.waitForFunction(() => window.__copied && window.__copied.includes("進度報告"));
   const report = await page.evaluate(() => window.__copied);
-  check("report version", report.includes("v2.2"));
+  check("report version", report.includes("v2.3") && !report.includes("v2.2"));
   check("report scope", report.includes("紀錄範圍：本機（未設定雲端）"));
   check("report answer", report.includes(answered.answer) || report.includes("正確"));
   check("report delayed metric", /延遲獨立拼寫率 \d+\/\d+（含未學）/.test(report), report);
   check("report today independent", /今日獨立首次 \d+\/\d+/.test(report), report);
   check("report remediation", report.includes("今日補救") && report.includes("唔算獨立"), report);
   check("report keeps unit rates", report.includes("各單元正確率（累計）") && report.includes("正確率"));
-  check("report is not mastery", !report.includes("掌握率") && !report.includes("90%"));
+  check("report disclaimer", report.includes("呢個數不係掌握率，亦不係考試分；補救唔計獨立。") && !report.includes("90%"), report);
+  const todayReport = report.split("## 各單元正確率")[0];
+  check("report lists every today miss", todayReport.includes("## 今日錯題（3）") && todayReport.includes("ceasedd") && todayReport.includes("seaced") && todayReport.includes("boradcast") && !todayReport.includes("yesterday-only"), todayReport);
+  check("report separates retired units", report.includes("### 已不在現役庫") && report.includes("Point Secure (EAL/118)") && report.includes("Injury-Severity-2026-11-02") && report.includes(" · 已不在現役庫"), report);
+  const liveReport = (report.split("### 已不在現役庫")[0] || "").split("## 各單元正確率（累計）")[1] || "";
+  check("report live units unmarked", liveReport.includes("SMO-2C6.8") && !liveReport.includes("已不在現役庫") && !liveReport.includes("Point Secure"), liveReport);
   await page.evaluate(() => {
     navigator.clipboard.writeText = async () => { throw new Error("denied"); };
     const deny = () => false;
@@ -452,6 +489,7 @@ try {
   await mobile.locator("#homeMetricFigure").waitFor();
   const mobileFigure = await mobile.locator("#homeMetricFigure").evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
   check("mobile metric is prominent", mobileFigure >= 28, String(mobileFigure));
+  check("mobile disclaimer", (await textOf(mobile.locator("#homeMetricCaption"))) === "呢個數不係掌握率，亦不係考試分；補救唔計獨立。");
   check("mobile progress title", (await textOf(mobile.locator("#progressTableTitle"))) === "進度表");
   const overflow = await mobile.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
   check("mobile does not overflow sideways", overflow);
