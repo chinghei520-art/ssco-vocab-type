@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-app-ver="2.2">
+<html lang="zh-Hant" data-app-ver="2.3">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#1a1030" />
-  <title>SSCO Vocab v2.2</title>
+  <title>SSCO Vocab v2.3</title>
   <style>
     :root {
       --bg-top: #2a1848;
@@ -662,6 +662,10 @@
       padding: 0.28rem 0;
       border-bottom: 1px solid rgba(255,255,255,0.08);
     }
+    .unit-row > span:first-child {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
 
     .unit-row:last-child { border-bottom: none; }
 
@@ -991,10 +995,54 @@
       color: #fff;
     }
     .trial-caption {
-      margin-top: 0.2rem;
-      font-size: 1rem;
+      margin-top: 0.35rem;
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.45;
+      color: #fde68a;
+    }
+    .trial-caption.trial-scope {
+      margin-top: 0.15rem;
+      font-size: 0.92rem;
+      font-weight: 600;
       color: var(--gloss);
     }
+    .insight {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--pill-border);
+      border-radius: 12px;
+      padding: 0.75rem 0.9rem 0.85rem;
+      background: rgba(0, 0, 0, 0.18);
+    }
+    .insight h2 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 0.45rem;
+    }
+    .insight .log-empty { text-align: center; }
+    .retired-units { margin-top: 0.35rem; }
+    .retired-units summary {
+      cursor: pointer;
+      color: #fcd34d;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .retired-mark {
+      display: inline-block;
+      margin-left: 0.35rem;
+      color: #fcd34d;
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+    #recBody h3 {
+      margin: 0 0 0.45rem;
+      font-size: 0.95rem;
+      color: #e0f2fe;
+    }
+    #recBody h3.recent-miss-title,
+    .log-panel h3.recent-miss-title { margin-top: 0.85rem; }
     .trial-today {
       margin-top: 0.55rem;
       font-size: 1.08rem;
@@ -1123,7 +1171,7 @@
 </head>
 <body data-screen="cards">
   <div class="top-bar">
-    <span class="brand">SSCO 英文填空 <span class="app-ver">v2.2</span></span>
+    <span class="brand">SSCO 英文填空 <span class="app-ver">v2.3</span></span>
     <div class="top-right">
       <span class="vocab-meta" id="vocabMeta" title="Current question bank size">題庫 —</span>
       <div class="progress" id="progress" aria-live="polite"><strong>1</strong> / 43</div>
@@ -1147,10 +1195,19 @@
       <section class="trial-metric" aria-labelledby="trialMetricTitle">
         <h2 id="trialMetricTitle" class="trial-kicker">延遲獨立拼寫率</h2>
         <p class="trial-figure" id="homeMetricFigure">—/—</p>
-        <p class="trial-caption" id="homeMetricCaption">含未學</p>
+        <p class="trial-caption" id="homeMetricCaption">呢個數不係掌握率，亦不係考試分；補救唔計獨立。</p>
+        <p class="trial-caption trial-scope" id="homeMetricScope">含未學</p>
         <p class="trial-today" id="homeMetricToday"></p>
       </section>
       <p class="model-note" id="homeModelNote"></p>
+      <section class="insight" id="homeTodayMisses" aria-labelledby="todayMissesTitle">
+        <h2 id="todayMissesTitle">今日錯題（0）</h2>
+        <p class="log-empty">今日未有錯題。</p>
+      </section>
+      <section class="insight" id="homeUnitAccuracy" aria-labelledby="homeUnitTitle">
+        <h2 id="homeUnitTitle">各單元正確率（累計）</h2>
+        <p class="log-empty">未有練習紀錄。</p>
+      </section>
       <p class="home-note" id="homeWarn"></p>
       <p class="home-note" id="homeCriterion"></p>
       <section class="progress-board" id="progressBoard" data-show-units="false" aria-labelledby="progressTableTitle">
@@ -1377,10 +1434,99 @@
         .sort((a, b) => a.rate - b.rate || b.total - a.total);
     }
 
+    function retiredMark() {
+      return (window.SSCOProgressView && SSCOProgressView.RETIRED_UNIT_MARK) || "已不在現役庫";
+    }
+
+    function metricDisclaimer() {
+      return (window.SSCOProgressView && SSCOProgressView.METRIC_DISCLAIMER) ||
+        "呢個數不係掌握率，亦不係考試分；補救唔計獨立。";
+    }
+
+    /* Same calendar day as todayStats(): the day key stored on each attempt. */
+    function todayMissList() {
+      const day = todayKey();
+      const log = loadLog();
+      if (window.SSCOProgressView && typeof SSCOProgressView.todayMisses === "function") {
+        return SSCOProgressView.todayMisses(log, day);
+      }
+      return log.filter((e) => e && !e.ok && e.day === day);
+    }
+
+    function groupUnits(rows) {
+      if (window.SSCOProgressView && typeof SSCOProgressView.groupUnitAccuracy === "function") {
+        return SSCOProgressView.groupUnitAccuracy(rows, ITEMS);
+      }
+      return { live: rows || [], retired: [] };
+    }
+
+    function formatWrongReportLine(e, i) {
+      const unit = oneLine(e.unit) || "未標單元";
+      const answer = oneLine(e.answer) || "（無答案）";
+      const typedRaw = oneLine(e.typed);
+      const typed = !typedRaw || typedRaw === "(skip)" ? "（跳過／空白）" : typedRaw;
+      const when = formatTime(e.t);
+      return `${i + 1}. ${unit} · ${answer} · 打咗 ${typed}` + (when ? ` · ${when}` : "");
+    }
+
+    function missItemHtml(e) {
+      const typed = e.typed && e.typed !== "(skip)"
+        ? `<span class="typed">${escapeHtml(e.typed)}</span>`
+        : `<span class="typed">（跳過／空白）</span>`;
+      return (
+        `<div class="log-item">` +
+        `<div><span class="ans">${escapeHtml(e.answer || "（無答案）")}</span> · ${escapeHtml(e.unit || "未標單元")}</div>` +
+        `<div>你打咗：${typed}</div>` +
+        `<div class="meta">${escapeHtml(formatTime(e.t))}${e.zh ? " · " + escapeHtml(e.zh) : ""}</div>` +
+        `</div>`
+      );
+    }
+
+    function unitRowsMarkup(list, retired) {
+      const mark = retired
+        ? ` <span class="retired-mark">${escapeHtml(retiredMark())}</span>`
+        : "";
+      return list.map((r) => (
+        `<div class="unit-row${retired ? " retired" : ""}"><span>${escapeHtml(r.unit)}${mark}</span>` +
+        `<span class="rate">${r.rate}% · ${r.correct}/${r.total}</span></div>`
+      )).join("");
+    }
+
+    function unitAccuracyMarkup(headingHtml) {
+      const grouped = groupUnits(unitAccuracy());
+      let html = headingHtml;
+      if (!grouped.live.length && !grouped.retired.length) {
+        return html + '<p class="log-empty">未有練習紀錄。</p>';
+      }
+      if (grouped.live.length) html += unitRowsMarkup(grouped.live, false);
+      else html += '<p class="log-empty">現役單元未有練習紀錄。</p>';
+      if (grouped.retired.length) {
+        const mark = escapeHtml(retiredMark());
+        html += `<details class="retired-units"><summary>${mark}（${grouped.retired.length}）</summary>` +
+          unitRowsMarkup(grouped.retired, true) + "</details>";
+      }
+      return html;
+    }
+
+    function renderPracticeInsights() {
+      const missesBox = document.getElementById("homeTodayMisses");
+      if (missesBox) {
+        const misses = todayMissList();
+        const parts = [`<h2 id="todayMissesTitle">今日錯題（${misses.length}）</h2>`];
+        if (!misses.length) parts.push('<p class="log-empty">今日未有錯題。</p>');
+        else parts.push(misses.map(missItemHtml).join(""));
+        missesBox.innerHTML = parts.join("");
+      }
+      const unitsBox = document.getElementById("homeUnitAccuracy");
+      if (unitsBox) {
+        unitsBox.innerHTML = unitAccuracyMarkup('<h2 id="homeUnitTitle">各單元正確率（累計）</h2>');
+      }
+    }
+
     const REPORT_WRONG_CAP = 20;
 
     function appVersionLabel() {
-      const raw = (document.documentElement.getAttribute("data-app-ver") || "2.2").trim();
+      const raw = (document.documentElement.getAttribute("data-app-ver") || "2.3").trim();
       return /^v/i.test(raw) ? raw : "v" + raw;
     }
 
@@ -1411,6 +1557,8 @@
     function buildProgressReport(view) {
       const st = todayStats();
       const units = unitAccuracy();
+      const grouped = groupUnits(units);
+      const todayMisses = todayMissList();
       const allWrongs = wrongLogUnique();
       const wrongs = allWrongs.slice(0, REPORT_WRONG_CAP);
       const lines = [];
@@ -1435,13 +1583,30 @@
         ? SSCOProgressView.trialMetricLines(view)
         : ["延遲獨立拼寫率 —（排程未載入）"];
       metricLines.forEach((line) => lines.push(line));
+      lines.push(metricDisclaimer());
+      lines.push("");
+      lines.push(`## 今日錯題（${todayMisses.length}）`);
+      if (!todayMisses.length) {
+        lines.push("今日未有錯題");
+      } else {
+        todayMisses.forEach((e, i) => lines.push(formatWrongReportLine(e, i)));
+      }
       lines.push("");
       lines.push("## 各單元正確率（累計）");
-      if (!units.length) {
+      if (!grouped.live.length && !grouped.retired.length) {
         lines.push("未有練習紀錄");
       } else {
-        for (const r of units) {
+        if (!grouped.live.length) lines.push("現役單元未有練習紀錄");
+        for (const r of grouped.live) {
           lines.push(`- ${oneLine(r.unit)}：${r.rate}%（${r.correct}/${r.total}）`);
+        }
+        if (grouped.retired.length) {
+          const mark = retiredMark();
+          lines.push("");
+          lines.push(`### ${mark}（${grouped.retired.length}）`);
+          for (const r of grouped.retired) {
+            lines.push(`- ${oneLine(r.unit)}：${r.rate}%（${r.correct}/${r.total}） · ${mark}`);
+          }
         }
       }
       lines.push("");
@@ -1453,16 +1618,7 @@
       if (!wrongs.length) {
         lines.push("未有錯題紀錄");
       } else {
-        wrongs.forEach((e, i) => {
-          const unit = oneLine(e.unit) || "未標單元";
-          const answer = oneLine(e.answer) || "（無答案）";
-          const typedRaw = oneLine(e.typed);
-          const typed = !typedRaw || typedRaw === "(skip)" ? "（跳過／空白）" : typedRaw;
-          const when = formatTime(e.t);
-          lines.push(
-            `${i + 1}. ${unit} · ${answer} · 打咗 ${typed}` + (when ? ` · ${when}` : "")
-          );
-        });
+        wrongs.forEach((e, i) => lines.push(formatWrongReportLine(e, i)));
       }
       lines.push("");
       return lines.join("\n");
@@ -2462,25 +2618,14 @@
 
     function renderLogPanel() {
       if (!el.logPanel) return;
+      const today = todayMissList();
       const wrongs = wrongLogUnique().slice(0, 40);
-      if (!wrongs.length) {
-        el.logPanel.innerHTML = '<p class="log-empty">未有錯題紀錄。</p>';
-        el.logPanel.classList.add("show");
-        return;
-      }
-      const parts = ['<h3>錯題紀錄（最近）</h3>'];
-      for (const e of wrongs) {
-        const typed = e.typed && e.typed !== "(skip)"
-          ? `<span class="typed">${escapeHtml(e.typed)}</span>`
-          : `<span class="typed">（跳過／空白）</span>`;
-        parts.push(
-          `<div class="log-item">` +
-          `<div><span class="ans">${escapeHtml(e.answer)}</span> · ${escapeHtml(e.unit || "")}</div>` +
-          `<div>你打咗：${typed}</div>` +
-          `<div class="meta">${escapeHtml(formatTime(e.t))}${e.zh ? " · " + escapeHtml(e.zh) : ""}</div>` +
-          `</div>`
-        );
-      }
+      const parts = [`<h3>今日錯題（${today.length}）</h3>`];
+      if (!today.length) parts.push('<p class="log-empty">今日未有錯題。</p>');
+      else parts.push(today.map(missItemHtml).join(""));
+      parts.push('<h3 class="recent-miss-title">最近錯題（每題最新一次）</h3>');
+      if (!wrongs.length) parts.push('<p class="log-empty">未有錯題紀錄。</p>');
+      else parts.push(wrongs.map(missItemHtml).join(""));
       el.logPanel.innerHTML = parts.join("");
       el.logPanel.classList.add("show");
     }
@@ -2732,42 +2877,20 @@
 
     function renderRecWrong() {
       if (!el.recBody) return;
+      const today = todayMissList();
       const wrongs = wrongLogUnique().slice(0, 40);
-      if (!wrongs.length) {
-        el.recBody.innerHTML = '<p class="log-empty">未有錯題紀錄。</p>';
-        return;
-      }
-      const parts = ['<h3 style="margin:0 0 0.45rem;font-size:0.95rem;color:#e0f2fe;">錯題紀錄（最近）</h3>'];
-      for (const e of wrongs) {
-        const typed = e.typed && e.typed !== "(skip)"
-          ? `<span class="typed">${escapeHtml(e.typed)}</span>`
-          : `<span class="typed">（跳過／空白）</span>`;
-        parts.push(
-          `<div class="log-item">` +
-          `<div><span class="ans">${escapeHtml(e.answer)}</span> · ${escapeHtml(e.unit || "")}</div>` +
-          `<div>你打咗：${typed}</div>` +
-          `<div class="meta">${escapeHtml(formatTime(e.t))}${e.zh ? " · " + escapeHtml(e.zh) : ""}</div>` +
-          `</div>`
-        );
-      }
+      const parts = [`<h3>今日錯題（${today.length}）</h3>`];
+      if (!today.length) parts.push('<p class="log-empty">今日未有錯題。</p>');
+      else parts.push(today.map(missItemHtml).join(""));
+      parts.push('<h3 class="recent-miss-title">最近錯題（每題最新一次）</h3>');
+      if (!wrongs.length) parts.push('<p class="log-empty">未有錯題紀錄。</p>');
+      else parts.push(wrongs.map(missItemHtml).join(""));
       el.recBody.innerHTML = parts.join("");
     }
 
     function renderRecUnits() {
       if (!el.recBody) return;
-      const rows = unitAccuracy();
-      if (!rows.length) {
-        el.recBody.innerHTML = '<p class="log-empty">未有練習紀錄。</p>';
-        return;
-      }
-      const parts = ['<h3 style="margin:0 0 0.45rem;font-size:0.95rem;color:#e0f2fe;">各單元正確率（累計）</h3>'];
-      for (const r of rows) {
-        parts.push(
-          `<div class="unit-row"><span>${escapeHtml(r.unit)}</span>` +
-          `<span class="rate">${r.rate}% · ${r.correct}/${r.total}</span></div>`
-        );
-      }
-      el.recBody.innerHTML = parts.join("");
+      el.recBody.innerHTML = unitAccuracyMarkup('<h3>各單元正確率（累計）</h3>');
     }
 
     if (el.btnRecords) {
@@ -2829,20 +2952,7 @@
     }
     function renderUnitStats() {
       if (!el.unitStats) return;
-      const rows = unitAccuracy();
-      if (!rows.length) {
-        el.unitStats.innerHTML = '<p class="log-empty">未有練習紀錄。</p>';
-        el.unitStats.hidden = false;
-        return;
-      }
-      const parts = ['<h3>各單元正確率（累計）</h3>'];
-      for (const r of rows) {
-        parts.push(
-          `<div class="unit-row"><span>${escapeHtml(r.unit)}</span>` +
-          `<span class="rate">${r.rate}% · ${r.correct}/${r.total}</span></div>`
-        );
-      }
-      el.unitStats.innerHTML = parts.join("");
+      el.unitStats.innerHTML = unitAccuracyMarkup('<h3>各單元正確率（累計）</h3>');
       el.unitStats.hidden = false;
     }
 
@@ -3278,6 +3388,7 @@
     }
 
     function renderHome() {
+      renderPracticeInsights();
       const counts = document.getElementById("homeCounts");
       const figure = document.getElementById("homeMetricFigure");
       const todayLine = document.getElementById("homeMetricToday");

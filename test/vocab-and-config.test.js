@@ -64,13 +64,13 @@ test("committed firebase config is the public web config and not a service accou
   assert.match(cfg.apiKey, /^AIza[0-9A-Za-z_-]{30,}$/);
 });
 
-test("shell version is v2.2 in the page shell", function () {
+test("shell version is v2.3 in the page shell", function () {
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const version = fs.readFileSync(path.join(root, "VERSION"), "utf8");
-  assert.match(html, /data-app-ver="2\.2"/);
-  assert.match(html, /<title>SSCO Vocab v2\.2<\/title>/);
-  assert.match(html, /class="app-ver">v2\.2</);
-  assert.match(version, /^v2\.2 — /);
+  assert.match(html, /data-app-ver="2\.3"/);
+  assert.match(html, /<title>SSCO Vocab v2\.3<\/title>/);
+  assert.match(html, /class="app-ver">v2\.3</);
+  assert.match(version, /^v2\.3 — /);
   assert.equal(html.includes("ssco-vocab-attempt-log-v1"), true);
   assert.equal(html.includes("ssco-vocab-items-v1"), true);
   assert.equal(html.includes("ssco-vocab-session-v1"), true);
