@@ -3578,6 +3578,61 @@ window.SSCO_ITEMS = [
     ]
   },
   {
+    "unit": "SMO-2C6.8",
+    "zh": "狀態（唔係 statue）",
+    "words": [
+      {
+        "en": "The",
+        "gloss": ""
+      },
+      {
+        "en": "Station",
+        "gloss": ""
+      },
+      {
+        "en": "Controller",
+        "gloss": ""
+      },
+      {
+        "en": "shall",
+        "gloss": ""
+      },
+      {
+        "en": "update",
+        "gloss": ""
+      },
+      {
+        "en": "the",
+        "gloss": ""
+      },
+      {
+        "en": "change",
+        "gloss": ""
+      },
+      {
+        "en": "of",
+        "gloss": ""
+      },
+      {
+        "en": null,
+        "gloss": "狀態／現況（例如 fire link；OMIS-SOMS）"
+      },
+      {
+        "en": "in",
+        "gloss": ""
+      },
+      {
+        "en": "OMIS-SOMS.",
+        "gloss": ""
+      }
+    ],
+    "blankIndex": 8,
+    "answers": [
+      "status",
+      "Status"
+    ]
+  },
+  {
     "unit": "EAL101-UE-2026-11-28",
     "zh": "阻擋（唔係 abstraction）",
     "words": [
