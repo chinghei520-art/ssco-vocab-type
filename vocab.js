@@ -3408,6 +3408,69 @@ window.SSCO_ITEMS = [
     ]
   },
   {
+    "unit": "DailyLOG-UE-2026-11-19",
+    "zh": "表示／述稱（過去式；唔係 statue）。",
+    "words": [
+      {
+        "en": "A",
+        "gloss": ""
+      },
+      {
+        "en": "female",
+        "gloss": ""
+      },
+      {
+        "en": "passenger",
+        "gloss": ""
+      },
+      {
+        "en": null,
+        "gloss": "表示／述稱（過去式；唔係 statue）"
+      },
+      {
+        "en": "that",
+        "gloss": ""
+      },
+      {
+        "en": "the",
+        "gloss": ""
+      },
+      {
+        "en": "incident",
+        "gloss": ""
+      },
+      {
+        "en": "had",
+        "gloss": ""
+      },
+      {
+        "en": "occurred",
+        "gloss": ""
+      },
+      {
+        "en": "in",
+        "gloss": ""
+      },
+      {
+        "en": "the",
+        "gloss": ""
+      },
+      {
+        "en": "2nd",
+        "gloss": ""
+      },
+      {
+        "en": "car.",
+        "gloss": ""
+      }
+    ],
+    "blankIndex": 3,
+    "answers": [
+      "stated",
+      "Stated"
+    ]
+  },
+  {
     "unit": "SMO-2C6.8",
     "zh": "負責該項工程、並獲認可履行相關安全職責的合資格人士",
     "words": [
