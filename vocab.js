@@ -3753,5 +3753,190 @@ window.SSCO_ITEMS = [
       "obstruction",
       "Obstruction"
     ]
+  },
+  {
+    "unit": "Stage3-Interview-UE-2026-12-07",
+    "zh": "視情況／適當地（提供急救）",
+    "words": [
+      {
+        "en": "I",
+        "gloss": ""
+      },
+      {
+        "en": "would",
+        "gloss": ""
+      },
+      {
+        "en": "provide",
+        "gloss": ""
+      },
+      {
+        "en": "first",
+        "gloss": ""
+      },
+      {
+        "en": "aid",
+        "gloss": ""
+      },
+      {
+        "en": "as",
+        "gloss": ""
+      },
+      {
+        "en": null,
+        "gloss": "視情況／適當地（提供急救）"
+      },
+      {
+        "en": ".",
+        "gloss": ""
+      }
+    ],
+    "blankIndex": 6,
+    "answers": [
+      "appropriate",
+      "Appropriate"
+    ]
+  },
+  {
+    "unit": "Stage3-Interview-UE-2026-12-07",
+    "zh": "相關（資料）",
+    "words": [
+      {
+        "en": "I",
+        "gloss": ""
+      },
+      {
+        "en": "would",
+        "gloss": ""
+      },
+      {
+        "en": "also",
+        "gloss": ""
+      },
+      {
+        "en": "check",
+        "gloss": ""
+      },
+      {
+        "en": "whether",
+        "gloss": ""
+      },
+      {
+        "en": "he",
+        "gloss": ""
+      },
+      {
+        "en": "has",
+        "gloss": ""
+      },
+      {
+        "en": "any",
+        "gloss": ""
+      },
+      {
+        "en": "further",
+        "gloss": ""
+      },
+      {
+        "en": "request",
+        "gloss": ""
+      },
+      {
+        "en": "and",
+        "gloss": ""
+      },
+      {
+        "en": "record",
+        "gloss": ""
+      },
+      {
+        "en": "the",
+        "gloss": ""
+      },
+      {
+        "en": null,
+        "gloss": "相關（資料）"
+      },
+      {
+        "en": "information.",
+        "gloss": ""
+      }
+    ],
+    "blankIndex": 13,
+    "answers": [
+      "relevant",
+      "Relevant"
+    ]
+  },
+  {
+    "unit": "EAL004-UE-2026-12-07",
+    "zh": "擠迫（月台人多）",
+    "words": [
+      {
+        "en": "Station",
+        "gloss": ""
+      },
+      {
+        "en": "controllers",
+        "gloss": ""
+      },
+      {
+        "en": "of",
+        "gloss": ""
+      },
+      {
+        "en": "strategic",
+        "gloss": ""
+      },
+      {
+        "en": "locations",
+        "gloss": ""
+      },
+      {
+        "en": "shall",
+        "gloss": ""
+      },
+      {
+        "en": "inform",
+        "gloss": ""
+      },
+      {
+        "en": "the",
+        "gloss": ""
+      },
+      {
+        "en": "Traffic",
+        "gloss": ""
+      },
+      {
+        "en": "Controller",
+        "gloss": ""
+      },
+      {
+        "en": "of",
+        "gloss": ""
+      },
+      {
+        "en": "any",
+        "gloss": ""
+      },
+      {
+        "en": null,
+        "gloss": "擠迫（月台人多）"
+      },
+      {
+        "en": "on",
+        "gloss": ""
+      },
+      {
+        "en": "platforms.",
+        "gloss": ""
+      }
+    ],
+    "blankIndex": 12,
+    "answers": [
+      "congestion",
+      "Congestion"
+    ]
   }
 ];

@@ -15,12 +15,12 @@ test("bundled vocab.js matches vocab.json and deleted units stay deleted", funct
   const context = { window: {} };
   vm.runInNewContext(js, context);
   assert.deepEqual(JSON.parse(JSON.stringify(context.window.SSCO_ITEMS)), json);
-  assert.equal(json.length, 72);
+  assert.equal(json.length, 75);
   const units = [];
   for (const item of json) {
     if (!units.includes(item.unit)) units.push(item.unit);
   }
-  assert.equal(units.length, 16);
+  assert.equal(units.length, 18);
   assert.deepEqual(units, [
     "Station Ops / Service English",
     "OP295A-UE-2026-11-01",
@@ -37,7 +37,9 @@ test("bundled vocab.js matches vocab.json and deleted units stay deleted", funct
     "EAL037-UE-2026-11-17",
     "EAL036-UE-2026-11-17",
     "DailyLOG-UE-2026-11-19",
-    "EAL101-UE-2026-11-28"
+    "EAL101-UE-2026-11-28",
+    "Stage3-Interview-UE-2026-12-07",
+    "EAL004-UE-2026-12-07"
   ]);
   const blob = js + "\n" + JSON.stringify(json);
   for (const gone of [
@@ -131,4 +133,97 @@ test("DailyLOG stated card accepts only stated/Stated and rejects statue", funct
   for (const rejected of ["statue", "Statue", "STATUE", "from", "state", "status", "stated from"]) {
     assert.equal(isCorrect(rejected, card.answers), false, rejected);
   }
+});
+
+function clozeText(card) {
+  return card.words.map((word) => (word.en == null ? "_____" : word.en)).reduce((text, token) => {
+    if (!text) return token;
+    if (token === "." || token === ",") return text + token;
+    return text + " " + token;
+  }, "");
+}
+
+test("2026-12-07 interview and platform cards accept only the approved answers", function () {
+  const json = JSON.parse(fs.readFileSync(path.join(root, "vocab.json"), "utf8"));
+  const prior = json.slice(0, 72);
+  const appropriate = json[72];
+  const relevant = json[73];
+  const congestion = json[74];
+  assert.equal(json.length, 75);
+  assert.equal(prior.length, 72);
+  assert.equal(prior.some((item) => (
+    item.unit === "Stage3-Interview-UE-2026-12-07" || item.unit === "EAL004-UE-2026-12-07"
+  )), false);
+  assert.equal(prior[71].unit, "EAL101-UE-2026-11-28");
+  assert.deepEqual(prior[71].answers, ["obstruction", "Obstruction"]);
+  assert.equal(json.filter((item) => item.answers.includes("stated")).length, 1);
+
+  const cards = [
+    {
+      card: appropriate,
+      unit: "Stage3-Interview-UE-2026-12-07",
+      zh: "視情況／適當地（提供急救）",
+      cloze: "I would provide first aid as _____.",
+      blankIndex: 6,
+      answers: ["appropriate", "Appropriate"],
+      ens: ["I", "would", "provide", "first", "aid", "as", null, "."]
+    },
+    {
+      card: relevant,
+      unit: "Stage3-Interview-UE-2026-12-07",
+      zh: "相關（資料）",
+      cloze: "I would also check whether he has any further request and record the _____ information.",
+      blankIndex: 13,
+      answers: ["relevant", "Relevant"],
+      ens: ["I", "would", "also", "check", "whether", "he", "has", "any", "further", "request", "and", "record", "the", null, "information."]
+    },
+    {
+      card: congestion,
+      unit: "EAL004-UE-2026-12-07",
+      zh: "擠迫（月台人多）",
+      cloze: "Station controllers of strategic locations shall inform the Traffic Controller of any _____ on platforms.",
+      blankIndex: 12,
+      answers: ["congestion", "Congestion"],
+      ens: ["Station", "controllers", "of", "strategic", "locations", "shall", "inform", "the", "Traffic", "Controller", "of", "any", null, "on", "platforms."]
+    }
+  ];
+
+  assert.equal(appropriate.unit, relevant.unit);
+  assert.equal(json.indexOf(relevant), json.indexOf(appropriate) + 1);
+  const { isCorrect } = appAnswerChecker();
+  const banned = ["from", "Rotem", "rotem", "appropriately", "Appropriately", "relevance", "Relevance", "congestions", "Congestions", "statue", "stated"];
+
+  for (const spec of cards) {
+    const card = spec.card;
+    assert.equal(card.unit, spec.unit);
+    assert.equal(card.zh, spec.zh);
+    assert.equal(card.blankIndex, spec.blankIndex);
+    assert.deepEqual(card.answers, spec.answers);
+    assert.equal(Object.prototype.hasOwnProperty.call(card, "gloss"), false);
+    assert.equal(clozeText(card), spec.cloze);
+    assert.deepEqual(card.words.map((word) => word.en), spec.ens);
+    assert.equal(card.words.filter((word) => word.en == null).length, 1);
+    assert.equal(card.words[spec.blankIndex].en, null);
+    assert.equal(card.words[spec.blankIndex].gloss, spec.zh);
+    card.words.forEach((word, index) => {
+      if (index !== spec.blankIndex) assert.equal(word.gloss, "");
+    });
+    for (const answer of spec.answers) {
+      assert.equal(new RegExp(answer, "i").test(card.zh), false, answer);
+      assert.equal(new RegExp(answer, "i").test(card.words[spec.blankIndex].gloss), false, answer);
+    }
+    for (const accepted of spec.answers) {
+      assert.equal(isCorrect(accepted, card.answers), true, accepted);
+    }
+    for (const rejected of banned) {
+      assert.equal(card.answers.includes(rejected), false, rejected);
+      assert.equal(isCorrect(rejected, card.answers), false, rejected);
+    }
+  }
+
+  assert.equal(appropriate.words[appropriate.words.length - 1].en, ".");
+  assert.equal(relevant.words[relevant.words.length - 1].en, "information.");
+  assert.equal(congestion.words[congestion.words.length - 1].en, "platforms.");
+  assert.equal(congestion.words[8].en, "Traffic");
+  assert.equal(congestion.words[9].en, "Controller");
 });
