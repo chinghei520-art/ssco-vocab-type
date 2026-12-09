@@ -4020,7 +4020,7 @@ window.SSCO_ITEMS = [
   },
   {
     "unit": "EAL004-UE-2026-12-07",
-    "zh": "OCC 嘅 Chief Controller",
+    "zh": "OCC 入面負責決定 Control Plan 嘅職位。",
     "words": [
       {
         "en": "Subject",
@@ -4048,7 +4048,7 @@ window.SSCO_ITEMS = [
       },
       {
         "en": null,
-        "gloss": "OCC 嘅 Chief Controller"
+        "gloss": "OCC 入面負責決定 Control Plan 嘅職位。"
       },
       {
         "en": "in",
