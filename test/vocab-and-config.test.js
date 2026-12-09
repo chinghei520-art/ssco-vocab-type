@@ -243,7 +243,7 @@ test("appended EAL004 cards accept strategic, Chief Controller, and implemented"
     {
       card: json[76],
       unit: "EAL004-UE-2026-12-07",
-      zh: "OCC 嘅 Chief Controller",
+      zh: "OCC 入面負責決定 Control Plan 嘅職位。",
       cloze: "Subject to the decision of the _____ in OCC, Control Plan A and Control Plan B may be implemented in EAL subject to the crowding conditions of the above stations.",
       blankIndex: 6,
       answers: ["Chief Controller"]
@@ -284,4 +284,9 @@ test("appended EAL004 cards accept strategic, Chief Controller, and implemented"
 
   assert.equal(json[77].answers.includes("implement"), false);
   assert.equal(isCorrect("implement", json[77].answers), false);
+
+  const chiefBlank = json[76].words[json[76].blankIndex];
+  assert.equal(chiefBlank.en, null);
+  assert.equal(new RegExp("Chief Controller", "i").test(json[76].zh), false);
+  assert.equal(new RegExp("Chief Controller", "i").test(chiefBlank.gloss), false);
 });
