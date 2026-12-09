@@ -3938,5 +3938,349 @@ window.SSCO_ITEMS = [
       "congestion",
       "Congestion"
     ]
+  },
+  {
+    "unit": "EAL004-UE-2026-12-07",
+    "zh": "策略（地點）",
+    "words": [
+      {
+        "en": "Station",
+        "gloss": ""
+      },
+      {
+        "en": "controllers",
+        "gloss": ""
+      },
+      {
+        "en": "of",
+        "gloss": ""
+      },
+      {
+        "en": "the",
+        "gloss": ""
+      },
+      {
+        "en": "following",
+        "gloss": ""
+      },
+      {
+        "en": null,
+        "gloss": "策略（地點）"
+      },
+      {
+        "en": "locations",
+        "gloss": ""
+      },
+      {
+        "en": "shall",
+        "gloss": ""
+      },
+      {
+        "en": "inform",
+        "gloss": ""
+      },
+      {
+        "en": "the",
+        "gloss": ""
+      },
+      {
+        "en": "Traffic",
+        "gloss": ""
+      },
+      {
+        "en": "Controller",
+        "gloss": ""
+      },
+      {
+        "en": "of",
+        "gloss": ""
+      },
+      {
+        "en": "any",
+        "gloss": ""
+      },
+      {
+        "en": "congestion",
+        "gloss": ""
+      },
+      {
+        "en": "on",
+        "gloss": ""
+      },
+      {
+        "en": "platforms.",
+        "gloss": ""
+      }
+    ],
+    "blankIndex": 5,
+    "answers": [
+      "strategic",
+      "Strategic"
+    ]
+  },
+  {
+    "unit": "EAL004-UE-2026-12-07",
+    "zh": "OCC 嘅 Chief Controller",
+    "words": [
+      {
+        "en": "Subject",
+        "gloss": ""
+      },
+      {
+        "en": "to",
+        "gloss": ""
+      },
+      {
+        "en": "the",
+        "gloss": ""
+      },
+      {
+        "en": "decision",
+        "gloss": ""
+      },
+      {
+        "en": "of",
+        "gloss": ""
+      },
+      {
+        "en": "the",
+        "gloss": ""
+      },
+      {
+        "en": null,
+        "gloss": "OCC 嘅 Chief Controller"
+      },
+      {
+        "en": "in",
+        "gloss": ""
+      },
+      {
+        "en": "OCC,",
+        "gloss": ""
+      },
+      {
+        "en": "Control",
+        "gloss": ""
+      },
+      {
+        "en": "Plan",
+        "gloss": ""
+      },
+      {
+        "en": "A",
+        "gloss": ""
+      },
+      {
+        "en": "and",
+        "gloss": ""
+      },
+      {
+        "en": "Control",
+        "gloss": ""
+      },
+      {
+        "en": "Plan",
+        "gloss": ""
+      },
+      {
+        "en": "B",
+        "gloss": ""
+      },
+      {
+        "en": "may",
+        "gloss": ""
+      },
+      {
+        "en": "be",
+        "gloss": ""
+      },
+      {
+        "en": "implemented",
+        "gloss": ""
+      },
+      {
+        "en": "in",
+        "gloss": ""
+      },
+      {
+        "en": "EAL",
+        "gloss": ""
+      },
+      {
+        "en": "subject",
+        "gloss": ""
+      },
+      {
+        "en": "to",
+        "gloss": ""
+      },
+      {
+        "en": "the",
+        "gloss": ""
+      },
+      {
+        "en": "crowding",
+        "gloss": ""
+      },
+      {
+        "en": "conditions",
+        "gloss": ""
+      },
+      {
+        "en": "of",
+        "gloss": ""
+      },
+      {
+        "en": "the",
+        "gloss": ""
+      },
+      {
+        "en": "above",
+        "gloss": ""
+      },
+      {
+        "en": "stations.",
+        "gloss": ""
+      }
+    ],
+    "blankIndex": 6,
+    "answers": [
+      "Chief Controller"
+    ]
+  },
+  {
+    "unit": "EAL004-UE-2026-12-07",
+    "zh": "實施（過去分詞）",
+    "words": [
+      {
+        "en": "Subject",
+        "gloss": ""
+      },
+      {
+        "en": "to",
+        "gloss": ""
+      },
+      {
+        "en": "the",
+        "gloss": ""
+      },
+      {
+        "en": "decision",
+        "gloss": ""
+      },
+      {
+        "en": "of",
+        "gloss": ""
+      },
+      {
+        "en": "the",
+        "gloss": ""
+      },
+      {
+        "en": "Chief",
+        "gloss": ""
+      },
+      {
+        "en": "Controller",
+        "gloss": ""
+      },
+      {
+        "en": "in",
+        "gloss": ""
+      },
+      {
+        "en": "OCC,",
+        "gloss": ""
+      },
+      {
+        "en": "Control",
+        "gloss": ""
+      },
+      {
+        "en": "Plan",
+        "gloss": ""
+      },
+      {
+        "en": "A",
+        "gloss": ""
+      },
+      {
+        "en": "and",
+        "gloss": ""
+      },
+      {
+        "en": "Control",
+        "gloss": ""
+      },
+      {
+        "en": "Plan",
+        "gloss": ""
+      },
+      {
+        "en": "B",
+        "gloss": ""
+      },
+      {
+        "en": "may",
+        "gloss": ""
+      },
+      {
+        "en": "be",
+        "gloss": ""
+      },
+      {
+        "en": null,
+        "gloss": "實施（過去分詞）"
+      },
+      {
+        "en": "in",
+        "gloss": ""
+      },
+      {
+        "en": "EAL",
+        "gloss": ""
+      },
+      {
+        "en": "subject",
+        "gloss": ""
+      },
+      {
+        "en": "to",
+        "gloss": ""
+      },
+      {
+        "en": "the",
+        "gloss": ""
+      },
+      {
+        "en": "crowding",
+        "gloss": ""
+      },
+      {
+        "en": "conditions",
+        "gloss": ""
+      },
+      {
+        "en": "of",
+        "gloss": ""
+      },
+      {
+        "en": "the",
+        "gloss": ""
+      },
+      {
+        "en": "above",
+        "gloss": ""
+      },
+      {
+        "en": "stations.",
+        "gloss": ""
+      }
+    ],
+    "blankIndex": 19,
+    "answers": [
+      "implemented",
+      "Implemented"
+    ]
   }
 ];

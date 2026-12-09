@@ -15,7 +15,7 @@ test("bundled vocab.js matches vocab.json and deleted units stay deleted", funct
   const context = { window: {} };
   vm.runInNewContext(js, context);
   assert.deepEqual(JSON.parse(JSON.stringify(context.window.SSCO_ITEMS)), json);
-  assert.equal(json.length, 75);
+  assert.equal(json.length, 78);
   const units = [];
   for (const item of json) {
     if (!units.includes(item.unit)) units.push(item.unit);
@@ -149,7 +149,7 @@ test("2026-12-07 interview and platform cards accept only the approved answers",
   const appropriate = json[72];
   const relevant = json[73];
   const congestion = json[74];
-  assert.equal(json.length, 75);
+  assert.equal(json.length, 78);
   assert.equal(prior.length, 72);
   assert.equal(prior.some((item) => (
     item.unit === "Stage3-Interview-UE-2026-12-07" || item.unit === "EAL004-UE-2026-12-07"
@@ -226,4 +226,62 @@ test("2026-12-07 interview and platform cards accept only the approved answers",
   assert.equal(congestion.words[congestion.words.length - 1].en, "platforms.");
   assert.equal(congestion.words[8].en, "Traffic");
   assert.equal(congestion.words[9].en, "Controller");
+});
+
+test("appended EAL004 cards accept strategic, Chief Controller, and implemented", function () {
+  const json = JSON.parse(fs.readFileSync(path.join(root, "vocab.json"), "utf8"));
+  assert.equal(json.length, 78);
+  const cards = [
+    {
+      card: json[75],
+      unit: "EAL004-UE-2026-12-07",
+      zh: "策略（地點）",
+      cloze: "Station controllers of the following _____ locations shall inform the Traffic Controller of any congestion on platforms.",
+      blankIndex: 5,
+      answers: ["strategic", "Strategic"]
+    },
+    {
+      card: json[76],
+      unit: "EAL004-UE-2026-12-07",
+      zh: "OCC 嘅 Chief Controller",
+      cloze: "Subject to the decision of the _____ in OCC, Control Plan A and Control Plan B may be implemented in EAL subject to the crowding conditions of the above stations.",
+      blankIndex: 6,
+      answers: ["Chief Controller"]
+    },
+    {
+      card: json[77],
+      unit: "EAL004-UE-2026-12-07",
+      zh: "實施（過去分詞）",
+      cloze: "Subject to the decision of the Chief Controller in OCC, Control Plan A and Control Plan B may be _____ in EAL subject to the crowding conditions of the above stations.",
+      blankIndex: 19,
+      answers: ["implemented", "Implemented"]
+    }
+  ];
+
+  const { isCorrect } = appAnswerChecker();
+  for (const spec of cards) {
+    const card = spec.card;
+    assert.equal(card.unit, spec.unit);
+    assert.equal(card.zh, spec.zh);
+    assert.equal(card.blankIndex, spec.blankIndex);
+    assert.deepEqual(card.answers, spec.answers);
+    assert.equal(clozeText(card), spec.cloze);
+    assert.equal(card.words.filter((word) => word.en == null).length, 1);
+    assert.equal(card.words[spec.blankIndex].en, null);
+    assert.equal(card.words[spec.blankIndex].gloss, spec.zh);
+    card.words.forEach((word, index) => {
+      if (index !== spec.blankIndex) assert.equal(word.gloss, "");
+    });
+    assert.equal(card.answers.includes("from"), false);
+    assert.equal(card.answers.includes("Rotem"), false);
+    for (const accepted of spec.answers) {
+      assert.equal(isCorrect(accepted, card.answers), true, accepted);
+    }
+    for (const rejected of ["from", "Rotem"]) {
+      assert.equal(isCorrect(rejected, card.answers), false, rejected);
+    }
+  }
+
+  assert.equal(json[77].answers.includes("implement"), false);
+  assert.equal(isCorrect("implement", json[77].answers), false);
 });
