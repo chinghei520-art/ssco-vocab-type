@@ -4361,5 +4361,76 @@ window.SSCO_ITEMS = [
       "delegate",
       "Delegate"
     ]
+  },
+  {
+    "unit": "HKTS038-LocalInCharge",
+    "zh": "共識",
+    "words": [
+      {
+        "en": "The",
+        "gloss": ""
+      },
+      {
+        "en": "Duty",
+        "gloss": ""
+      },
+      {
+        "en": "SC",
+        "gloss": ""
+      },
+      {
+        "en": "and",
+        "gloss": ""
+      },
+      {
+        "en": "TC",
+        "gloss": ""
+      },
+      {
+        "en": "will",
+        "gloss": ""
+      },
+      {
+        "en": "reach",
+        "gloss": ""
+      },
+      {
+        "en": "a",
+        "gloss": ""
+      },
+      {
+        "en": null,
+        "gloss": "共識"
+      },
+      {
+        "en": "to",
+        "gloss": ""
+      },
+      {
+        "en": "identify",
+        "gloss": ""
+      },
+      {
+        "en": "a",
+        "gloss": ""
+      },
+      {
+        "en": "Station",
+        "gloss": ""
+      },
+      {
+        "en": "Local",
+        "gloss": ""
+      },
+      {
+        "en": "In-Charge.",
+        "gloss": ""
+      }
+    ],
+    "blankIndex": 8,
+    "answers": [
+      "consensus",
+      "Consensus"
+    ]
   }
 ];
