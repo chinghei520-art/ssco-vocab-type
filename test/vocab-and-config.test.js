@@ -15,12 +15,12 @@ test("bundled vocab.js matches vocab.json and deleted units stay deleted", funct
   const context = { window: {} };
   vm.runInNewContext(js, context);
   assert.deepEqual(JSON.parse(JSON.stringify(context.window.SSCO_ITEMS)), json);
-  assert.equal(json.length, 78);
+  assert.equal(json.length, 79);
   const units = [];
   for (const item of json) {
     if (!units.includes(item.unit)) units.push(item.unit);
   }
-  assert.equal(units.length, 18);
+  assert.equal(units.length, 19);
   assert.deepEqual(units, [
     "Station Ops / Service English",
     "OP295A-UE-2026-11-01",
@@ -39,7 +39,8 @@ test("bundled vocab.js matches vocab.json and deleted units stay deleted", funct
     "DailyLOG-UE-2026-11-19",
     "EAL101-UE-2026-11-28",
     "Stage3-Interview-UE-2026-12-07",
-    "EAL004-UE-2026-12-07"
+    "EAL004-UE-2026-12-07",
+    "HKTS074-OA"
   ]);
   const blob = js + "\n" + JSON.stringify(json);
   for (const gone of [
@@ -149,7 +150,7 @@ test("2026-12-07 interview and platform cards accept only the approved answers",
   const appropriate = json[72];
   const relevant = json[73];
   const congestion = json[74];
-  assert.equal(json.length, 78);
+  assert.equal(json.length, 79);
   assert.equal(prior.length, 72);
   assert.equal(prior.some((item) => (
     item.unit === "Stage3-Interview-UE-2026-12-07" || item.unit === "EAL004-UE-2026-12-07"
@@ -230,7 +231,7 @@ test("2026-12-07 interview and platform cards accept only the approved answers",
 
 test("appended EAL004 cards accept strategic, Chief Controller, and implemented", function () {
   const json = JSON.parse(fs.readFileSync(path.join(root, "vocab.json"), "utf8"));
-  assert.equal(json.length, 78);
+  assert.equal(json.length, 79);
   const cards = [
     {
       card: json[75],
@@ -289,4 +290,37 @@ test("appended EAL004 cards accept strategic, Chief Controller, and implemented"
   assert.equal(chiefBlank.en, null);
   assert.equal(new RegExp("Chief Controller", "i").test(json[76].zh), false);
   assert.equal(new RegExp("Chief Controller", "i").test(chiefBlank.gloss), false);
+});
+
+test("appended HKTS074-OA card accepts only delegate and Delegate", function () {
+  const json = JSON.parse(fs.readFileSync(path.join(root, "vocab.json"), "utf8"));
+  assert.equal(json.length, 79);
+  const card = json[78];
+  assert.equal(card.unit, "HKTS074-OA");
+  assert.equal(card.zh, "指定代表");
+  assert.equal(card.blankIndex, 15);
+  assert.deepEqual(card.answers, ["delegate", "Delegate"]);
+  assert.equal(
+    clozeText(card),
+    "Station OA equipment data and input must be verified by the Station Landlord or his/her _____."
+  );
+  assert.equal(card.words.filter((word) => word.en == null).length, 1);
+  assert.equal(card.words[15].en, null);
+  assert.equal(card.words[15].gloss, "指定代表");
+  card.words.forEach((word, index) => {
+    if (index !== card.blankIndex) assert.equal(word.gloss, "");
+  });
+  assert.equal(/delegate/i.test(card.zh), false);
+  assert.equal(/delegate/i.test(card.words[15].gloss), false);
+  for (const banned of ["delegated", "consensus", "from", "Rotem"]) {
+    assert.equal(card.answers.includes(banned), false, banned);
+  }
+
+  const { isCorrect } = appAnswerChecker();
+  for (const accepted of ["delegate", "Delegate"]) {
+    assert.equal(isCorrect(accepted, card.answers), true, accepted);
+  }
+  for (const rejected of ["delegated", "Delegated", "DELEGATED", "consensus", "from", "Rotem"]) {
+    assert.equal(isCorrect(rejected, card.answers), false, rejected);
+  }
 });
