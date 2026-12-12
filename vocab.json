@@ -4282,5 +4282,84 @@
       "implemented",
       "Implemented"
     ]
+  },
+  {
+    "unit": "HKTS074-OA",
+    "zh": "指定代表",
+    "words": [
+      {
+        "en": "Station",
+        "gloss": ""
+      },
+      {
+        "en": "OA",
+        "gloss": ""
+      },
+      {
+        "en": "equipment",
+        "gloss": ""
+      },
+      {
+        "en": "data",
+        "gloss": ""
+      },
+      {
+        "en": "and",
+        "gloss": ""
+      },
+      {
+        "en": "input",
+        "gloss": ""
+      },
+      {
+        "en": "must",
+        "gloss": ""
+      },
+      {
+        "en": "be",
+        "gloss": ""
+      },
+      {
+        "en": "verified",
+        "gloss": ""
+      },
+      {
+        "en": "by",
+        "gloss": ""
+      },
+      {
+        "en": "the",
+        "gloss": ""
+      },
+      {
+        "en": "Station",
+        "gloss": ""
+      },
+      {
+        "en": "Landlord",
+        "gloss": ""
+      },
+      {
+        "en": "or",
+        "gloss": ""
+      },
+      {
+        "en": "his/her",
+        "gloss": ""
+      },
+      {
+        "en": null,
+        "gloss": "指定代表"
+      },
+      {
+        "en": ".",
+        "gloss": ""
+      }
+    ],
+    "blankIndex": 15,
+    "answers": [
+      "delegate",
+      "Delegate"
+    ]
   }
 ]
