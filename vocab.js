@@ -4432,5 +4432,210 @@ window.SSCO_ITEMS = [
       "consensus",
       "Consensus"
     ]
+  },
+  {
+    "unit": "Stage2-COS-Toilet-2026-12-22",
+    "zh": "批核／簽署同意（GSM 審批客訴回覆）",
+    "words": [
+      {
+        "en": "I",
+        "gloss": ""
+      },
+      {
+        "en": "would",
+        "gloss": ""
+      },
+      {
+        "en": "input",
+        "gloss": ""
+      },
+      {
+        "en": "the",
+        "gloss": ""
+      },
+      {
+        "en": "opinion",
+        "gloss": ""
+      },
+      {
+        "en": "into",
+        "gloss": ""
+      },
+      {
+        "en": "the",
+        "gloss": ""
+      },
+      {
+        "en": "Customer",
+        "gloss": ""
+      },
+      {
+        "en": "Opinion",
+        "gloss": ""
+      },
+      {
+        "en": "System",
+        "gloss": ""
+      },
+      {
+        "en": "for",
+        "gloss": ""
+      },
+      {
+        "en": "the",
+        "gloss": ""
+      },
+      {
+        "en": "GSM’s",
+        "gloss": ""
+      },
+      {
+        "en": null,
+        "gloss": "名詞，留意唔好串成 emdore / emdot"
+      },
+      {
+        "en": ".",
+        "gloss": ""
+      }
+    ],
+    "blankIndex": 13,
+    "answers": [
+      "endorsement",
+      "Endorsement"
+    ]
+  },
+  {
+    "unit": "Stage2-COS-Toilet-2026-12-22",
+    "zh": "管工／清潔領班",
+    "words": [
+      {
+        "en": "If",
+        "gloss": ""
+      },
+      {
+        "en": "there",
+        "gloss": ""
+      },
+      {
+        "en": "is",
+        "gloss": ""
+      },
+      {
+        "en": "non-conformance,",
+        "gloss": ""
+      },
+      {
+        "en": "I",
+        "gloss": ""
+      },
+      {
+        "en": "would",
+        "gloss": ""
+      },
+      {
+        "en": "brief",
+        "gloss": ""
+      },
+      {
+        "en": "or",
+        "gloss": ""
+      },
+      {
+        "en": "coach",
+        "gloss": ""
+      },
+      {
+        "en": "the",
+        "gloss": ""
+      },
+      {
+        "en": "on-site",
+        "gloss": ""
+      },
+      {
+        "en": "manager",
+        "gloss": ""
+      },
+      {
+        "en": "or",
+        "gloss": ""
+      },
+      {
+        "en": null,
+        "gloss": "名詞，留意唔好漏 r 串成 foeman"
+      },
+      {
+        "en": ".",
+        "gloss": ""
+      }
+    ],
+    "blankIndex": 13,
+    "answers": [
+      "foreman",
+      "Foreman"
+    ]
+  },
+  {
+    "unit": "Stage2-COS-Toilet-2026-12-22",
+    "zh": "消耗品（如廁紙、洗手液）",
+    "words": [
+      {
+        "en": "During",
+        "gloss": ""
+      },
+      {
+        "en": "the",
+        "gloss": ""
+      },
+      {
+        "en": "daily",
+        "gloss": ""
+      },
+      {
+        "en": "routine",
+        "gloss": ""
+      },
+      {
+        "en": "inspection,",
+        "gloss": ""
+      },
+      {
+        "en": "I",
+        "gloss": ""
+      },
+      {
+        "en": "would",
+        "gloss": ""
+      },
+      {
+        "en": "check",
+        "gloss": ""
+      },
+      {
+        "en": "that",
+        "gloss": ""
+      },
+      {
+        "en": "toilet",
+        "gloss": ""
+      },
+      {
+        "en": null,
+        "gloss": "複數名詞配 are，唔好用 consumption item"
+      },
+      {
+        "en": "are",
+        "gloss": ""
+      },
+      {
+        "en": "available.",
+        "gloss": ""
+      }
+    ],
+    "blankIndex": 10,
+    "answers": [
+      "consumables",
+      "Consumables"
+    ]
   }
 ];
