@@ -4637,5 +4637,84 @@ window.SSCO_ITEMS = [
       "consumables",
       "Consumables"
     ]
+  },
+  {
+    "unit": "HKTS130-DoorTrap",
+    "zh": "用肉眼（cannot be visually observed＝無法用肉眼觀察）",
+    "words": [
+      {
+        "en": "If",
+        "gloss": ""
+      },
+      {
+        "en": "the",
+        "gloss": ""
+      },
+      {
+        "en": "door",
+        "gloss": ""
+      },
+      {
+        "en": "concerned",
+        "gloss": ""
+      },
+      {
+        "en": "cannot",
+        "gloss": ""
+      },
+      {
+        "en": "be",
+        "gloss": ""
+      },
+      {
+        "en": null,
+        "gloss": "副詞；接受 visually／Visually"
+      },
+      {
+        "en": "observed,",
+        "gloss": ""
+      },
+      {
+        "en": "the",
+        "gloss": ""
+      },
+      {
+        "en": "case",
+        "gloss": ""
+      },
+      {
+        "en": "should",
+        "gloss": ""
+      },
+      {
+        "en": "be",
+        "gloss": ""
+      },
+      {
+        "en": "handled",
+        "gloss": ""
+      },
+      {
+        "en": "at",
+        "gloss": ""
+      },
+      {
+        "en": "the",
+        "gloss": ""
+      },
+      {
+        "en": "next",
+        "gloss": ""
+      },
+      {
+        "en": "station.",
+        "gloss": ""
+      }
+    ],
+    "blankIndex": 6,
+    "answers": [
+      "visually",
+      "Visually"
+    ]
   }
 ];
