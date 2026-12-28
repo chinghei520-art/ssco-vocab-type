@@ -4716,5 +4716,239 @@ window.SSCO_ITEMS = [
       "visually",
       "Visually"
     ]
+  },
+  {
+    "unit": "HKTS052-AdditionalManpower",
+    "zh": "租戶（職員）",
+    "words": [
+      {
+        "en": "The",
+        "gloss": ""
+      },
+      {
+        "en": "SC",
+        "gloss": ""
+      },
+      {
+        "en": "of",
+        "gloss": ""
+      },
+      {
+        "en": "incident/strategic",
+        "gloss": ""
+      },
+      {
+        "en": "stations",
+        "gloss": ""
+      },
+      {
+        "en": "shall",
+        "gloss": ""
+      },
+      {
+        "en": "mobilize",
+        "gloss": ""
+      },
+      {
+        "en": "MTR",
+        "gloss": ""
+      },
+      {
+        "en": "Malls",
+        "gloss": ""
+      },
+      {
+        "en": "staff",
+        "gloss": ""
+      },
+      {
+        "en": "(if",
+        "gloss": ""
+      },
+      {
+        "en": "applicable),",
+        "gloss": ""
+      },
+      {
+        "en": "station",
+        "gloss": ""
+      },
+      {
+        "en": "cleaners,",
+        "gloss": ""
+      },
+      {
+        "en": "CuC",
+        "gloss": ""
+      },
+      {
+        "en": "operators,",
+        "gloss": ""
+      },
+      {
+        "en": "security",
+        "gloss": ""
+      },
+      {
+        "en": "guards",
+        "gloss": ""
+      },
+      {
+        "en": "and",
+        "gloss": ""
+      },
+      {
+        "en": null,
+        "gloss": "名詞；接受 tenant／Tenant"
+      },
+      {
+        "en": "staff",
+        "gloss": ""
+      },
+      {
+        "en": "as",
+        "gloss": ""
+      },
+      {
+        "en": "additional",
+        "gloss": ""
+      },
+      {
+        "en": "manpower",
+        "gloss": ""
+      },
+      {
+        "en": "support",
+        "gloss": ""
+      },
+      {
+        "en": "when",
+        "gloss": ""
+      },
+      {
+        "en": "necessary.",
+        "gloss": ""
+      }
+    ],
+    "blankIndex": 19,
+    "answers": [
+      "tenant",
+      "Tenant"
+    ]
+  },
+  {
+    "unit": "HKTS052-AdditionalManpower",
+    "zh": "動員／調動人手",
+    "words": [
+      {
+        "en": "SC",
+        "gloss": ""
+      },
+      {
+        "en": "of",
+        "gloss": ""
+      },
+      {
+        "en": "incident/strategic",
+        "gloss": ""
+      },
+      {
+        "en": "stations",
+        "gloss": ""
+      },
+      {
+        "en": "shall",
+        "gloss": ""
+      },
+      {
+        "en": null,
+        "gloss": "動詞；接受 mobilize／Mobilize"
+      },
+      {
+        "en": "MTR",
+        "gloss": ""
+      },
+      {
+        "en": "Malls",
+        "gloss": ""
+      },
+      {
+        "en": "staff",
+        "gloss": ""
+      },
+      {
+        "en": "(if",
+        "gloss": ""
+      },
+      {
+        "en": "applicable),",
+        "gloss": ""
+      },
+      {
+        "en": "station",
+        "gloss": ""
+      },
+      {
+        "en": "cleaners,",
+        "gloss": ""
+      },
+      {
+        "en": "CuC",
+        "gloss": ""
+      },
+      {
+        "en": "operators,",
+        "gloss": ""
+      },
+      {
+        "en": "security",
+        "gloss": ""
+      },
+      {
+        "en": "guards",
+        "gloss": ""
+      },
+      {
+        "en": "and",
+        "gloss": ""
+      },
+      {
+        "en": "tenant",
+        "gloss": ""
+      },
+      {
+        "en": "staff",
+        "gloss": ""
+      },
+      {
+        "en": "as",
+        "gloss": ""
+      },
+      {
+        "en": "additional",
+        "gloss": ""
+      },
+      {
+        "en": "manpower",
+        "gloss": ""
+      },
+      {
+        "en": "support",
+        "gloss": ""
+      },
+      {
+        "en": "when",
+        "gloss": ""
+      },
+      {
+        "en": "necessary.",
+        "gloss": ""
+      }
+    ],
+    "blankIndex": 5,
+    "answers": [
+      "mobilize",
+      "Mobilize"
+    ]
   }
 ];
